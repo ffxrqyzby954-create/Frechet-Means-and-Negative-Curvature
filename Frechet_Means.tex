@@ -1,0 +1,405 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sec}{\operatorname{Sec}}
+\newcommand{\toP}{\xrightarrow{\Pp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\hypersetup{pdftitle={A weak law for Frechet means in negative curvature},pdfauthor={Zhouding Liu}}
+\title[Fr\'echet means in negative curvature]{A weak law for Fr\'echet means in negative curvature}
+\subjclass[2020]{Primary 60F05, 60D05. Secondary 62R30, 53C35}
+\keywords{Fr\'echet mean, weak law of large numbers, negative curvature, heavy tails, geodesic symmetry}
+\begin{document}
+\begin{abstract}
+For independent observations symmetric about a point of a pinched negatively
+curved Hadamard manifold, we give a necessary and sufficient condition for
+the sample Fr\'echet mean to converge in probability to that point. The
+condition uses the lengths and unoriented directions of the observations
+and requires no moments. For independent radii and directions in the i.i.d.\ case,
+with directions spread over more than one line, the criterion reduces to negligibility
+of the largest radius relative to the sum. This proves the conjecture
+of Lee and Jung. Among symmetric Hadamard manifolds, their converse holds
+for every symmetric i.i.d.\ law precisely in the flat case. At the Pareto
+boundary we also obtain a stable fluctuation law in real hyperbolic space.
+\end{abstract}
+\maketitle
+
+\section{The converse problem}
+
+Put observations at random distances from the origin of the hyperbolic
+plane. Suppose the probability of a distance greater than $r$ is $1/r$
+for $r\ge1$. If the observations lie on a single line and their signs
+are fair, the sample mean fails to converge to the origin in probability.
+If each observation chooses between two perpendicular lines with equal
+probability, the sample Fr\'echet mean does converge. In both cases all
+choices are independent. The radial distribution alone cannot distinguish
+the two weak laws.
+
+Lee and Jung \cite[Theorem 1(ii)]{LJ} proved that for independent,
+identically distributed observations $X_i$ geodesically symmetric about
+$o$ in a noncompact symmetric space of nonpositive curvature,
+\begin{equation}\label{KF}
+ n\Pp\{d(o,X_1)>n\}\longrightarrow0
+ \quad\Longrightarrow\quad \widehat o_n\toP o,
+\end{equation}
+where $\widehat o_n$ minimizes $\sum_{i=1}^n d(x,X_i)^2$ over $x$.
+They established the reverse implication in flat space and conjectured
+that it fails in general \cite[pp.~4--5 and Appendix D]{LJ}.
+We determine exactly which symmetric Hadamard manifolds admit this
+converse for all such laws. The proof gives a criterion for individual
+laws in strictly negative curvature, even when the observations have
+different distributions or their directions depend on their radii.
+
+Let $M$ be a finite-dimensional Hadamard manifold, that is, a complete
+simply connected Riemannian manifold with nonpositive sectional curvature.
+The sample minimizer is unique by strict convexity and coercivity.
+Fix $o\in M$. In the tangent space $T_oM$ write
+\[
+ \Log_o X_i=r_i u_i,\qquad r_i=d(o,X_i),\qquad |u_i|=1.
+\]
+Choose $u_i$ arbitrarily if $r_i=0$. Write $P_u=I-u\otimes u$ for projection onto $u^\perp$ and set
+\[
+ H_n=n I+\sum_{i=1}^n r_i P_{u_i},\qquad
+ Q_n=\sum_{i=1}^n r_i^2 u_i\otimes u_i .
+\]
+
+\begin{theorem}\label{test}
+Let $\dim M\ge2$ and suppose that for some $0<a\le b$,
+\begin{equation}\label{pinch}
+ -b^2\le \Sec_M\le -a^2<0 .
+\end{equation}
+For independent $X_i$ with $\Log_o X_i$ equal in law to $-\Log_o X_i$ we have
+\begin{equation}\label{trace}
+ \widehat o_n\toP o
+ \quad\Longleftrightarrow\quad
+ \tr(H_n^{-1}Q_n H_n^{-1})\toP 0 .
+\end{equation}
+The assertion also holds for triangular arrays with independence in each row.
+\end{theorem}
+
+\begin{theorem}\label{radial}
+Under \eqref{pinch}, let the observations be i.i.d.\ with
+$\Log_o X_i=R_i U_i$, where $R_i\ge0$ is independent of the symmetric
+unit direction $U_i$. Suppose the directional law is not supported on
+a line and $\Pp(R_1>0)>0$. With $0/0=0$, the following are equivalent.
+\begin{equation}\label{iid}
+ \widehat o_n\toP o,\qquad
+ \frac{\max_{i\le n}R_i}{\sum_{i\le n}R_i}\toP0,\qquad
+ \lim_{x\to\infty}\frac{x\Pp(R_1>x)}{\E(R_1\wedge x)}=0 .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{flat}
+On a symmetric Hadamard manifold the converse of \eqref{KF} holds for
+every geodesically symmetric i.i.d.\ law if and only if the manifold is flat.
+\end{corollary}
+
+The matrix $H_n$ measures how much the squared distances resist motion
+in each direction. A distant point contributes an amount proportional
+to its radius for transverse motion, but only a unit contribution along
+its own line. The matrix $Q_n$ is the conditional covariance of the sum
+of the logarithms when the signs are left random. The next two sections
+show why the trace in \eqref{trace} remains sufficient and necessary when
+the condition number of $H_n$ is arbitrarily large.
+
+\section{Two deterministic estimates}
+
+Fix a sample. In this section write $H=H_n$, $S=\sum_i r_i u_i$,
+$T=n+\sum_i r_i$ and $F(x)=\tfrac12\sum_i d(x,X_i)^2$. For a symmetric
+operator $A$ write $A[v]=\ip{Av}{v}$. For $|v|\le1$, transport the
+Hessian of $F$ along $\gamma(s)=\Exp_o(sv)$ back to $T_oM$ by parallel
+transport and denote the resulting operator by $A_s$. Constants $c,C>0$
+in the next estimates depend only on the curvature bounds.
+
+\begin{lemma}\label{hessian}
+For $0\le s\le1$, $|v|\le1$ and every unit vector $e$,
+\begin{equation}\label{geom}
+ c H[v]\le A_s[v]\le C H[v],\qquad
+ A_s[e]\le C\big(H[e]+H[v]\big),\qquad
+ \|A_s\|\le CT .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At distance $l>0$ from a point, let $u$ point towards it. The Hessian of
+half the squared distance equals one radially and on $u^\perp$ lies
+between $al\coth(al)$ and $bl\coth(bl)$ times the identity.
+Indeed the transverse Hessian of distance is the minimum of the index form
+$\int_0^l(|J'|^2-\ip{\mathcal R(J,\dot\eta)\dot\eta}{J})\,\dd s$
+over normal fields along the unit speed radial geodesic $\eta$ with
+endpoints zero and the test vector. Bounding the curvature term using
+\eqref{pinch} reduces the two comparisons in a parallel frame to the
+scalar minimizers $\sinh(cs)/\sinh(cl)$, for $c=a,b$. Multiplication by
+$l$ gives the transverse Hessian of half the squared distance. At the
+point itself the Hessian is the identity.
+
+For $r_i\le2$ the contribution is uniformly comparable to $I$ throughout
+the segment. For $r_i>2$, let $u_i(s)$ be the unit direction towards
+$X_i$ at $\gamma(s)$, transported back to $o$. The distance from the path to the
+observation is at least $r_i-1>1$ and comparable to $r_i$.
+The distance Hessian bound gives
+\[
+ |u_i'(s)|\le C|P_{u_i(s)}v|.
+\]
+Since $\|(P_{u_i(s)})'\|\le 2|u_i'(s)|$, Gronwall's inequality in both
+directions gives
+\[
+ |P_{u_i(s)}v|\asymp |P_{u_i}v|,\qquad
+ |u_i(s)-u_i|\le C |P_{u_i}v|.
+\]
+Thus $|P_{u_i(s)}e|\le |P_{u_i}e|+C|P_{u_i}v|$.
+For this observation its transported Hessian is comparable, as a
+quadratic form, to $I+r_iP_{u_i(s)}$. Summing proves \eqref{geom}.
+\end{proof}
+
+Let $B$ be the smallest eigenvalue of $H$ and choose a corresponding unit
+vector $e$. Since $T I-H=\sum_i r_i u_i\otimes u_i$ has trace $T-n$,
+its second largest eigenvalue is at most $T/2$. In particular
+\begin{equation}\label{spectral}
+ H[w]\ge B|\ip{w}{e}|^2+(T/2)|P_e w|^2 .
+\end{equation}
+Define
+\[
+ A=\frac{|\ip{S}{e}|}{B},\qquad
+ D=\frac{|P_e S|}{\sqrt{BT}},\qquad
+ v=\Log_o\widehat o_n .
+\]
+
+\begin{lemma}\label{det}
+There exist constants $\delta>0$ and $C<\infty$ depending only on
+\eqref{pinch} such that
+\begin{align}
+ A+D\le\delta &\quad\Longrightarrow\quad |v|\le C(A+D),\label{suff}\\
+ |v|\le\delta &\quad\Longrightarrow\quad
+ |S|/T\le C|v|,\qquad A\le C(|v|+D+D^2).\label{nec}
+\end{align}
+\end{lemma}
+\begin{proof}
+For any $|w|\le1$, integration of \eqref{geom} twice and
+$\nabla F(o)=-S$ give
+\[
+ F(\Exp_o w)-F(o)\ge -\ip{S}{w}+c H[w].
+\]
+By \eqref{spectral}, $|\ip{S}{w}|\le C(A+D)\sqrt{B H[w]}$.
+The difference is positive on the unit sphere when $A+D$ is small.
+Convexity along rays then puts the minimizer inside, and taking $w=v$
+proves \eqref{suff}.
+
+If $|v|\le1$, integrate the gradient along the minimizing segment.
+The endpoint gradient vanishes, so $S=\overline A v$ with
+$\overline A=\int_0^1 A_s\,\dd s$. This gives $|S|\le CT|v|$.
+Put $z=(H[v]/B)^{1/2}$. Cauchy--Schwarz for $\overline A$ and the
+second bound of \eqref{geom} give
+\[
+ A\le C z\sqrt{1+z^2},\qquad
+ c z^2\le \ip{S}{v}/B\le A|v|+\sqrt{2}D z .
+\]
+For $z>0$ substitute the first inequality in the second and divide by $z$.
+Since $\sqrt{1+z^2}\le1+z$, decreasing $\delta$ allows the term
+$C|v|z$ to be absorbed, giving $z\le C(|v|+D)$. This proves
+\eqref{nec}, including the immediate case $z=0$.
+\end{proof}
+
+\section{Random signs and the weak law}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+By symmetry and independence we may choose the radii and unoriented lines
+first, then attach independent fair signs to measurable unit representatives
+of the lines. At zero radius choose a fixed representative. Let $\mathcal G$
+denote the information before choosing the signs. The matrices $H,Q=Q_n$
+and the vector $e$ are $\mathcal G$-measurable, using a measurable
+eigenvector selection in case of ties. Conditionally, $S$ is a sum of
+independent signed vectors with covariance $Q$.
+
+For any $\mathcal G$-measurable linear map $L$ with Euclidean target,
+\begin{equation}\label{signs}
+ LS\toP0\quad\Longleftrightarrow\quad
+ \tr(LQL^*)\toP0 .
+\end{equation}
+Indeed $J=\tr(LQL^*)$ is the conditional second moment of $|LS|$.
+Conditional Markov's inequality with the bound truncated at one gives
+sufficiency. Expanding the fourth moment of a signed sum gives
+$\E[|LS|^4\mid\mathcal G]\le3J^2$. Hence on $J>0$ the conditional
+probability of $|LS|^2\ge J/2$ is at least $1/12$ by Paley--Zygmund.
+This proves necessity.
+
+Write $M_*=\max_{i\le n} r_i$. A useful consequence of $|S|/T\toP0$
+is $M_*/T\toP0$, by \eqref{signs} with $L=I/T$. In that case
+\begin{equation}\label{perp}
+ \E[D^2\mid\mathcal G]=
+ \frac{\sum_i r_i^2 |P_e u_i|^2}{BT}
+ \le \frac{M_*}{T}\frac{B-n}{B}\le\frac{M_*}{T},
+\end{equation}
+so $D\toP0$. This is the step that permits an arbitrarily small ratio $B/T$.
+
+If the trace in \eqref{trace} tends to zero, \eqref{signs} gives
+$H^{-1}S\toP0$. Both $A$ and $|S|/T$ are bounded by $|H^{-1}S|$.
+Now \eqref{perp} and \eqref{suff} imply consistency. Conversely,
+consistency implies $|S|/T\toP0$ by \eqref{nec}, whence
+$D\toP0$ by \eqref{perp} and $A\toP0$ by \eqref{nec}.
+On $e^\perp$ the inverse of $H$ has norm at most $2/T$, so
+$|H^{-1}S|\le A+2|S|/T$. Apply \eqref{signs} once more.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{radial}]
+Write $S_R=\sum_i R_i$ and $M_R=\max_i R_i$. With probability tending
+to one $S_R\ge cn$ for some $c>0$, by the law of large numbers for
+$R_i\wedge1$. Necessity of $M_R/S_R\toP0$ follows from $M_R/T\toP0$
+in the preceding proof.
+
+Conversely, if $M_R/S_R\toP0$, conditioning on the radii gives
+\begin{equation}\label{angle}
+ S_R^{-1}\sum_i R_i P_{U_i}\toP J_0:=\E P_{U_1}
+\end{equation}
+on assigning any value when $S_R=0$. Each conditional entry variance
+is bounded by $\sum_i R_i^2/S_R^2\le M_R/S_R$. The directional hypothesis
+makes $J_0$ positive definite. With probability tending to one $B\ge cS_R$
+and hence
+$\tr(H^{-1}QH^{-1})\le B^{-2}\sum_i R_i^2\le C M_R/S_R$.
+Theorem~\ref{test} applies.
+
+The last equivalence in \eqref{iid} is the classical maximum-to-sum
+criterion of O'Brien \cite{OB}. Here is a proof in the stated tail form.
+Write $m(x)=\E(R_1\wedge x)$ and $\overline F(x)=\Pp(R_1>x)$.
+If $x\overline F(x)/m(x)\to0$, choose $b_n$ with $b_n=n m(b_n)$
+for all large $n$. This is possible since $m(x)/x$ is continuous on
+$(0,\infty)$ and decreases to zero, and $b_n\to\infty$.
+For $0<\eps\le1$,
+$n\overline F(\eps b_n)\le\eps^{-1}(\eps b_n)\overline F(\eps b_n)/
+m(\eps b_n)\to0$. Also
+\[
+ \E[(R_1\wedge x)^2]=2\int_0^x y\overline F(y)\,\dd y=o(xm(x))
+\]
+by monotonicity of $m$. Chebyshev's inequality for the capped sum gives
+$S_R/b_n\toP1$ and the union bound gives $M_R/b_n\toP0$.
+
+If instead $x\overline F(x)\ge c m(x)$ along $x\to\infty$, take
+$n=\lfloor1/\overline F(x)\rfloor$. The chance of exactly one exceedance
+of $x$ tends to $e^{-1}$. Given this event and its index, the other
+observations have expected total at most $n m(x)/(1-\overline F(x))\le Cx$.
+With conditional probability at least $1/2$ their total is at most $2Cx$,
+which bounds $M_R/S_R$ away from zero along this subsequence.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{flat}]
+The flat case is Euclidean \cite[Appendix D]{LJ}. Otherwise choose at $o$
+a plane of minimum sectional curvature, with orthonormal basis $e,f$.
+The minimum is negative by homogeneity. Varying each basis vector towards
+any unit normal and differentiating sectional curvature gives
+$\ip{\mathcal R(e,f)f}{w}=\ip{\mathcal R(e,f)e}{w}=0$
+for every normal $w$. The plane is curvature invariant. By the totally
+geodesic submanifold theorem for symmetric spaces
+\cite[Ch.~IV, Theorem~7.2]{Hel}, its exponential image is a totally
+geodesic surface. The global exponential chart makes it closed and
+embedded. Its curvature is constant by parallelism of the ambient curvature
+tensor, so it is a hyperbolic plane up to scale.
+
+In this plane take independent uniform directions on $\{e,-e,f,-f\}$ and
+independent radii with $\Pp(R>r)=1/r$ for $r\ge1$.
+The law is geodesically symmetric about $o$. The intrinsic sample
+minimizer is also the ambient minimizer, since its ambient gradient
+is tangent to the plane and its tangential component vanishes.
+Now $\E(R\wedge x)=1+\log x$ for $x\ge1$, so Theorem~\ref{radial}
+gives consistency whereas $n\Pp(R>n)=1$. Restricting the directions
+to $\{e,-e\}$ would give the one-dimensional failure of consistency
+described in the introduction.
+\end{proof}
+
+\section{Fluctuations at the Pareto boundary}
+
+The same example admits an explicit limit on the scale $\log n$.
+We state it for the directional laws of Theorem~\ref{radial}.
+
+\begin{proposition}\label{limit}
+In real hyperbolic space of curvature $-1$, suppose the assumptions of
+Theorem~\ref{radial} hold with $\Pp(R_1>r)=1/r$ for $r\ge1$.
+Then
+\[
+ (\log n)\Log_o\widehat o_n\ \Longrightarrow\ J_0^{-1}Z,\qquad
+ \E e^{i\ip{\theta}{Z}}=
+ \exp\left(-\frac{\pi}{2}\E|\ip{\theta}{U_1}|\right).
+\]
+\end{proposition}
+\begin{proof}
+For the score $S=\sum_i R_i U_i$, symmetry gives
+\[
+ n\left(1-\E e^{i\ip{\theta}{R_1U_1}/n}\right)
+ =\int_{1/n}^{\infty}\frac{1-\E\cos(y\ip{\theta}{U_1})}{y^2}\,\dd y
+ \ \longrightarrow\ \frac{\pi}{2}\E|\ip{\theta}{U_1}|.
+\]
+Use the integrable bound $\min(|\theta|^2/2,2/y^2)$ and the classical
+Dirichlet integral. Thus $S/n\Rightarrow Z$.
+The capped-sum argument above gives $S_R/(n\log n)\toP1$, since
+$b_n=n(1+\log b_n)\sim n\log n$. By \eqref{angle},
+$H/(n\log n)\toP J_0$.
+
+In constant curvature $-1$ the transverse Hessian at distance $l$ equals
+$l\coth l$. As $0\le l\coth l-l\le1$, we have
+$\|A_0-H\|\le n$ in the notation of Lemma~\ref{hessian}.
+For $|v|\le1$ and $r_i>2$, the change along the segment in the Hessian
+of one summand is at most $C(1+r_i)|v|$ by the direction estimate there
+and the bounded derivative of $l\coth l$ for $l\ge1$. The remaining
+summands cost at most $Cn$ in total. Consequently
+$\|\overline A-H\|\le C(n+T|v|)$ on $|v|\le1$.
+Since $v\toP0$ and $T/(n\log n)\toP1$,
+$\overline A/(n\log n)\toP J_0$. The claim follows from
+$S=\overline A v$ and invertibility of $J_0$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Hel}
+S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Pure and Applied Mathematics, vol.~80, Academic Press, 1978.
+\bibitem{LJ}
+J.~Lee and S.~Jung,
+\href{https://doi.org/10.1016/j.spl.2026.110875}{On the Kolmogorov--Feller weak law of large numbers for the Fr\'echet mean on non-compact symmetric spaces},
+\emph{Statist. Probab. Lett.} \textbf{238} (2026), 110875.
+Numbering refers to \href{https://arxiv.org/abs/2509.02074v2}{arXiv:2509.02074v2}.
+\bibitem{OB}
+G.~L.~O'Brien,
+\href{https://doi.org/10.2307/3213043}{A limit theorem for sample maxima and heavy branches in Galton--Watson trees},
+\emph{J. Appl. Probab.} \textbf{17} (1980), 539--545.
+\end{thebibliography}
+\end{document}
