@@ -16,7 +16,7 @@ Corollary 1.3 shows that the converse holds for every symmetric i.i.d. law on a 
 - Theorem 1.2 gives an exact tail test for i.i.d. samples with independent radii and directions spread over more than one line.
 - Proposition 4.1 identifies the stable limit of the logarithm of the sample mean multiplied by $\log n$ in real hyperbolic space at the Pareto boundary.
 
-This is an AI-assisted, unrefereed proof. Independent checks are welcome.
+This proof has not been peer reviewed. Independent checks are welcome.
 
 Build with `latexmk -pdf Frechet_Means.tex` using TeX Live.
 
